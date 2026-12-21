@@ -36,7 +36,7 @@ Materias: Lectura Crítica, Matemáticas, Sociales y Ciudadanas, Ciencias Natura
 
 ## Las 8 etapas
 - [x] **Etapa 0. Plan:** este archivo, Git y el primer commit.
-- [ ] **Etapa 1. Página inicial:** las 5 materias, pensada para celular (HTML y CSS).
+- [x] **Etapa 1. Página inicial:** las 5 materias, pensada para celular (HTML y CSS).
 - [ ] **Etapa 2. Banco de preguntas:** JSON, empezando por una sola materia.
 - [ ] **Etapa 3. Responder:** marcar una opción y ver si acerté (JavaScript).
 - [ ] **Etapa 4. Registro de errores:** guardar los fallos en `localStorage` y repasarlos.

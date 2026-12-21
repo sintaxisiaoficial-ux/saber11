@@ -1,0 +1,104 @@
+/* 1. VARIABLES: colores con nombre. Cambias uno aquí y cambia en toda la página. */
+:root {
+  --fondo: #f3f5f8;
+  --superficie: #ffffff;
+  --texto: #1c2733;
+  --texto-suave: #546270;
+  --principal: #17406d;
+
+  --lectura: #b3462f;
+  --matematicas: #1f66b0;
+  --sociales: #96690a;
+  --naturales: #26774a;
+  --ingles: #7446a6;
+}
+
+/* 2. BASE: reglas para toda la página */
+* {
+  box-sizing: border-box; /* el ancho incluye el relleno y el borde */
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+/* 3. ENCABEZADO */
+.encabezado {
+  background: var(--principal);
+  color: white;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.encabezado h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.encabezado p {
+  margin: 4px 0 0;
+}
+
+/* 4. CONTENIDO: centrado y sin estirarse demasiado en el PC */
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* 5. MATERIAS: en el celular van en una columna */
+.materias {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tarjeta {
+  background: var(--superficie);
+  border-top: 6px solid var(--color-materia);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.tarjeta h3 {
+  margin: 0;
+  color: var(--color-materia);
+  font-size: 1.2rem;
+}
+
+.tarjeta p {
+  margin: 4px 0 12px;
+}
+
+.estado {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+/* Cada materia elige su color */
+.lectura     { --color-materia: var(--lectura); }
+.matematicas { --color-materia: var(--matematicas); }
+.sociales    { --color-materia: var(--sociales); }
+.naturales   { --color-materia: var(--naturales); }
+.ingles      { --color-materia: var(--ingles); }
+
+/* 6. PIE DE PÁGINA */
+.pie {
+  padding: 12px 20px 28px;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* 7. PANTALLAS MÁS ANCHAS (600 píxeles o más): dos columnas */
+@media (min-width: 600px) {
+  .materias {
+    grid-template-columns: 1fr 1fr;
+  }
+}
