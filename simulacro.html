@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulacro | Saber 11</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <h1 id="titulo">Simulacro</h1>
+  </header>
+
+  <!-- Menú: igual en todas las páginas -->
+  <nav class="menu">
+    <a href="index.html">Inicio</a>
+    <a href="errores.html">Errores</a>
+    <a href="simulacro.html">Simulacro</a>
+    <a href="progreso.html">Progreso</a>
+  </nav>
+
+  <main>
+    <!-- Opciones del simulacro -->
+    <form id="configurar" class="formulario">
+      <label>Materia
+        <select name="materia">
+          <option value="todas">Todas</option>
+        </select>
+      </label>
+      <label>Cantidad de preguntas
+        <input name="cantidad" type="number" min="1" max="300" value="10" required>
+      </label>
+      <label>Minutos
+        <input name="minutos" type="number" min="1" max="300" value="20" required>
+      </label>
+      <button class="boton">Empezar</button>
+    </form>
+
+    <p id="reloj" class="reloj" hidden></p>
+    <!-- JavaScript llena esta zona -->
+    <div id="zona"></div>
+  </main>
+
+  <footer class="pie">
+    <p>Fuente de las preguntas: Icfes, cuadernillos oficiales. Esta app no es oficial.</p>
+  </footer>
+
+  <!-- Primero las herramientas comunes; después, el código de esta página -->
+  <script src="js/comun.js"></script>
+  <script src="js/simulacro.js"></script>
+</body>
+</html>

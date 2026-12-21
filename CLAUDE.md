@@ -40,7 +40,7 @@ Materias: Lectura Crítica, Matemáticas, Sociales y Ciudadanas, Ciencias Natura
 - [ ] **Etapa 2. Banco de preguntas:** JSON, empezando por una sola materia.
 - [x] **Etapa 3. Responder:** marcar una opción y ver si acerté (JavaScript).
 - [x] **Etapa 4. Registro de errores:** guardar los fallos en `localStorage` y repasarlos.
-- [ ] **Etapa 5. Simulacros:** varias preguntas con cronómetro y resultado final.
+- [x] **Etapa 5. Simulacros:** varias preguntas con cronómetro y resultado final.
 - [ ] **Etapa 6. Progreso:** avance semana a semana, y exportar e importar los datos.
 - [ ] **Etapa 7. Publicar:** GitHub Pages y versión lista para mi hermano.
 
