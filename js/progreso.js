@@ -40,9 +40,9 @@ function crearTabla(encabezados, filas) {
 
 const porcentaje = g => Math.round(100 * g.aciertos / g.total) + " %";
 
-// Gráfica de columnas: preguntas respondidas en las últimas 8 semanas con actividad.
+// Gráfica de columnas: preguntas respondidas en las últimas 6 semanas con actividad.
 function crearGrafica(semanas) {
-  const claves = Object.keys(semanas).sort().slice(-8);
+  const claves = Object.keys(semanas).sort().slice(-6);
   const mayor = Math.max(...claves.map(c => semanas[c].total));
   const caja = crear("div", "", "tarjeta");
   const grafica = crear("div", "", "grafica");
