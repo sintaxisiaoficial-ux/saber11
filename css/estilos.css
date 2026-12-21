@@ -1,219 +1,370 @@
-/* 1. VARIABLES: colores con nombre. Cambias uno aquí y cambia en toda la página. */
+/* estilos.css: colores, tamaños y posición. Las animaciones están en animaciones.css */
+
+/* 1. VARIABLES: cambias un valor aquí y cambia en toda la app */
 :root {
-  --fondo: #f3f5f8;
+  color-scheme: light dark;
+  --fondo: #f2f5fa;
   --superficie: #ffffff;
-  --texto: #1c2733;
-  --texto-suave: #546270;
-  --principal: #17406d;
+  --suave: #e8eef7;
+  --texto: #101d33;
+  --texto-suave: #52617a;
+  --contorno: #d3dceb;
+  --principal: #1d4ed8;
+  --principal-fuerte: #12307f;
+  --acento: #ffc53d;
+  --bien: #15803d;
+  --mal: #c2321f;
 
-  --lectura: #b3462f;
-  --matematicas: #1f66b0;
-  --sociales: #96690a;
-  --naturales: #26774a;
-  --ingles: #7446a6;
+  --lectura: #b83a22;
+  --matematicas: #1d5fc4;
+  --sociales: #8a5d00;
+  --naturales: #17753f;
+  --ingles: #7a3fb5;
+
+  /* Sombra en dos capas: una pegada y otra difusa. Así parece real. */
+  --sombra: 0 1px 2px rgb(16 29 51 / 8%), 0 8px 24px rgb(16 29 51 / 7%);
+  --sombra-alta: 0 2px 4px rgb(16 29 51 / 10%), 0 18px 40px rgb(16 29 51 / 16%);
+  --radio: 18px;
 }
 
-/* 2. BASE: reglas para toda la página */
-* {
-  box-sizing: border-box; /* el ancho incluye el relleno y el borde */
+/* Modo oscuro: se activa solo si tu celular o PC lo usa */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #0b1220;
+    --superficie: #141e31;
+    --suave: #1e2b44;
+    --texto: #e9eff9;
+    --texto-suave: #a3b1c9;
+    --contorno: #2b3a57;
+    --principal: #3b6cf0;
+    --principal-fuerte: #14286a;
+    --bien: #23894a;
+    --mal: #cf4630;
+    --lectura: #ff9079;
+    --matematicas: #7fb0ff;
+    --sociales: #e8b64c;
+    --naturales: #66cd8f;
+    --ingles: #cda0f7;
+    --sombra: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px rgb(0 0 0 / 28%);
+    --sombra-alta: 0 2px 4px rgb(0 0 0 / 45%), 0 18px 40px rgb(0 0 0 / 45%);
+  }
 }
+
+/* 2. BASE */
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
+  padding-bottom: 88px; /* espacio para el menú de abajo en el celular */
   background: var(--fondo);
   color: var(--texto);
-  font-family: system-ui, sans-serif;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   line-height: 1.5;
 }
 
-/* 3. ENCABEZADO */
-.encabezado {
+h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { margin: 32px 0 14px; font-size: 1.4rem; }
+a { color: inherit; }
+
+/* Contorno visible al moverse con el teclado */
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+
+/* "hidden" siempre oculta, aunque otra regla cambie display */
+[hidden] { display: none !important; }
+
+main { max-width: 1040px; margin: 0 auto; padding: 20px; }
+
+/* 3. ENCABEZADO DE LAS PÁGINAS INTERNAS */
+.encabezado { max-width: 1040px; margin: 0 auto; padding: 28px 20px 0; }
+.encabezado h1 { margin: 0; font-size: 2rem; }
+
+/* 4. MENÚ: abajo en el celular, arriba en el PC */
+.menu {
+  position: fixed;
+  z-index: 10;
+  inset: auto 12px 12px;
+  display: flex;
+  justify-content: space-around;
+  padding: 6px;
+  border: 1px solid var(--contorno);
+  border-radius: 20px;
+  background: var(--superficie);
+  box-shadow: var(--sombra-alta);
+}
+
+.menu a {
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: 14px;
+  color: var(--texto-suave);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.menu a:hover { background: var(--suave); }
+.menu a[aria-current] { background: var(--principal); color: white; }
+
+/* Iconos: dibujos SVG hechos solo con líneas */
+.icono {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 5. PORTADA (solo en el inicio) */
+.portada {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+  padding: 28px 22px;
+  border-radius: 26px;
+  background: linear-gradient(140deg, var(--principal-fuerte), #1d4ed8);
+  color: white;
+  box-shadow: var(--sombra-alta);
+  overflow: hidden;
+}
+
+.portada h1 { margin: 0; font-size: clamp(2.2rem, 9vw, 3.6rem); }
+.portada p { margin: 12px 0 0; max-width: 34ch; }
+.dias { color: var(--acento); font-variant-numeric: tabular-nums; }
+.hoja { width: 100%; max-width: 300px; margin: 0 auto; display: block; }
+
+/* 6. BOTONES */
+.boton {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 13px 22px;
+  border: 1px solid transparent;
+  border-radius: 14px;
   background: var(--principal);
   color: white;
-  padding: 28px 20px;
-  text-align: center;
+  box-shadow: var(--sombra);
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.18s, box-shadow 0.18s;
 }
 
-.encabezado h1 {
-  margin: 0;
-  font-size: 2rem;
-}
+.boton:hover { transform: translateY(-2px); box-shadow: var(--sombra-alta); }
+.boton:active { transform: scale(0.97); }
+.portada .boton { background: var(--acento); color: #1b1500; }
 
-.encabezado p {
-  margin: 4px 0 0;
-}
+/* 7. RESUMEN: tres números en el inicio */
+.resumen { display: grid; grid-template-columns: repeat(3, 1fr); margin: 18px 0 0; }
+.resumen div { padding: 8px 10px; text-align: center; }
+.resumen div + div { border-left: 1px solid var(--contorno); }
+.resumen dt { color: var(--texto-suave); font-size: 0.85rem; }
+.resumen dd { margin: 0; font-size: 1.7rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.resumen div { display: flex; flex-direction: column-reverse; }
 
-/* 4. CONTENIDO: centrado y sin estirarse demasiado en el PC */
-main {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 20px;
-}
-
-/* 5. MATERIAS: en el celular van en una columna */
-.materias {
-  display: grid;
-  gap: 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+/* 8. TARJETAS */
+.materias { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
 
 .tarjeta {
+  padding: 18px;
+  border: 1px solid var(--contorno);
+  border-radius: var(--radio);
   background: var(--superficie);
-  border-top: 6px solid var(--color-materia);
-  border-radius: 10px;
-  padding: 16px;
+  box-shadow: var(--sombra);
 }
 
-.tarjeta h3 {
-  margin: 0;
+.materias .tarjeta {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 14px;
+  transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
+}
+
+.materias .tarjeta:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-materia);
+  box-shadow: var(--sombra-alta);
+}
+
+.tarjeta h3 { margin: 0; font-size: 1.15rem; }
+.tarjeta h3 a { text-decoration: none; }
+/* El enlace cubre toda la tarjeta: puedes tocar en cualquier parte */
+.tarjeta h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radio); }
+.tarjeta p { margin: 4px 0 12px; }
+.materias .tarjeta p { color: var(--texto-suave); }
+
+.insignia {
+  grid-row: span 3;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1.5px solid var(--color-materia);
+  border-radius: 14px;
   color: var(--color-materia);
-  font-size: 1.2rem;
 }
 
-.tarjeta p {
-  margin: 4px 0 12px;
-}
+.estado { color: var(--texto-suave); font-size: 0.9rem; }
 
-.estado {
-  color: var(--texto-suave);
-  font-size: 0.9rem;
-}
-
-/* Cada materia elige su color */
 .lectura     { --color-materia: var(--lectura); }
 .matematicas { --color-materia: var(--matematicas); }
 .sociales    { --color-materia: var(--sociales); }
 .naturales   { --color-materia: var(--naturales); }
 .ingles      { --color-materia: var(--ingles); }
 
-/* 6. PIE DE PÁGINA */
-.pie {
-  padding: 12px 20px 28px;
-  color: var(--texto-suave);
-  font-size: 0.9rem;
-  text-align: center;
-}
-
-/* 7. PANTALLAS MÁS ANCHAS (600 píxeles o más): dos columnas */
-@media (min-width: 600px) {
-  .materias {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-/* 8. MENÚ */
-.menu {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  background: var(--superficie);
-}
-
-.menu a {
-  padding: 12px 10px;
-  color: var(--principal);
-}
-
-.tarjeta h3 a {
-  color: inherit;
-}
-
-/* 9. BOTONES Y OPCIONES */
-.boton {
-  display: inline-block;
-  margin-top: 14px;
-  padding: 12px 20px;
-  border: 0;
+/* Barra de avance: --avance va de 0 a 1 y la pone JavaScript */
+.barra { height: 8px; margin-top: 8px; border-radius: 8px; background: var(--suave); overflow: hidden; }
+.barra::before {
+  content: "";
+  display: block;
+  height: 100%;
   border-radius: 8px;
-  background: var(--principal);
-  color: white;
-  font: inherit;
+  background: var(--color-materia, var(--principal));
+  transform-origin: left;
+  transform: scaleX(var(--avance, 0));
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* 9. PRÁCTICA Y SIMULACRO */
+.pregunta { max-width: 620px; margin: 14px auto 0; padding: 24px; }
+.pregunta h2 { margin: 0 0 6px; font-size: 1.7rem; }
+.guia { max-width: 620px; margin: 0 auto; }
+
+.enlace-pdf {
+  display: inline-block;
+  padding: 9px 14px;
+  border: 1px solid var(--contorno);
+  border-radius: 12px;
+  background: var(--suave);
+  font-size: 0.92rem;
+  font-weight: 600;
   text-decoration: none;
-  cursor: pointer;
+  transition: border-color 0.2s;
 }
+.enlace-pdf:hover { border-color: var(--principal); }
+.nota { color: var(--texto-suave); font-size: 0.9rem; }
 
-.opciones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 16px;
-}
+.opciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 
+/* Círculos como los de la hoja de respuestas */
 .opcion {
-  width: 52px;
-  height: 52px;
-  border: 2px solid var(--principal);
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--texto-suave);
   border-radius: 50%;
   background: var(--superficie);
-  color: var(--principal);
+  color: var(--texto);
   font: inherit;
-  font-weight: bold;
+  font-size: 1.1rem;
+  font-weight: 700;
   cursor: pointer;
+  transition: transform 0.15s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
+.opcion:hover:enabled { transform: translateY(-3px); border-color: var(--principal); box-shadow: var(--sombra); }
+.opcion:active:enabled { transform: scale(0.92); }
+.opcion:disabled { cursor: default; }
+.opcion.elegida    { background: var(--principal); border-color: var(--principal); color: white; }
+.opcion.correcta   { background: var(--bien); border-color: var(--bien); color: white; }
+.opcion.incorrecta { background: var(--mal); border-color: var(--mal); color: white; }
 
-.opcion.elegida    { background: var(--principal); color: white; }
-.opcion.correcta   { background: var(--naturales); border-color: var(--naturales); color: white; }
-.opcion.incorrecta { background: var(--lectura); border-color: var(--lectura); color: white; }
-
-/* "hidden" siempre oculta, aunque otra regla cambie display */
-[hidden] {
-  display: none !important;
-}
-
-/* 10. MENSAJES, LISTAS Y RELOJ */
-.aviso {
-  background: var(--superficie);
-  border-radius: 10px;
-  padding: 16px;
-}
-
-.resultado {
-  min-height: 1.5em;
-  font-weight: bold;
-}
-
-.lista li { margin-bottom: 10px; }
-.bien { color: var(--naturales); }
-.mal  { color: var(--lectura); }
-
-#zona .tarjeta { margin-bottom: 14px; }
+.resultado { min-height: 1.5em; margin-bottom: 0; font-weight: 700; }
+#zona > .tarjeta { margin-bottom: 14px; }
+#zona > .tarjeta.pregunta { margin-top: 14px; }
 
 .reloj {
-  position: sticky; /* se queda arriba al bajar por la página */
-  top: 0;
-  margin: 0 0 14px;
-  padding: 10px;
-  background: var(--texto);
+  position: sticky;
+  z-index: 5;
+  top: 10px;
+  width: fit-content;
+  margin: 0 auto 16px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--principal-fuerte);
   color: white;
-  text-align: center;
-  font-weight: bold;
+  box-shadow: var(--sombra-alta);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
+.reloj.poco { background: var(--mal); }
 
-/* 11. FORMULARIO Y TABLAS */
-.formulario label {
-  display: block;
-  margin-bottom: 12px;
-}
+/* 10. ANILLO DE RESULTADO */
+.final { text-align: center; }
+.anillo { width: 170px; height: 170px; display: block; margin: 0 auto 8px; }
+.anillo circle { fill: none; stroke-width: 12; stroke: var(--suave); }
+.anillo .avance { stroke: var(--principal); stroke-linecap: round; transform: rotate(-90deg); transform-origin: center; }
+.anillo text { fill: var(--texto); font-size: 30px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
 
-.formulario select,
-.formulario input {
+/* 11. AVISOS Y LISTAS */
+.aviso { padding: 20px; border: 1px dashed var(--contorno); border-radius: var(--radio); background: var(--superficie); }
+.lista { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; text-align: left; }
+.lista li { padding: 14px; border: 1px solid var(--contorno); border-radius: 14px; background: var(--superficie); }
+.lista p { margin: 0 0 8px; }
+.lista .bien::before { content: "✓ "; font-weight: 700; }
+.lista .mal::before { content: "✗ "; font-weight: 700; }
+
+/* 12. FORMULARIO */
+.formulario { max-width: 460px; }
+.formulario label { display: block; margin-bottom: 14px; font-weight: 600; }
+.formulario select, .formulario input {
   display: block;
   width: 100%;
-  max-width: 320px;
-  padding: 10px;
+  margin-top: 6px;
+  padding: 12px;
+  border: 1px solid var(--contorno);
+  border-radius: 12px;
+  background: var(--fondo);
+  color: var(--texto);
   font: inherit;
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: var(--superficie);
-}
+input[type="file"] { display: block; max-width: 100%; margin-top: 6px; }
 
-th, td {
-  padding: 8px;
-  border-bottom: 1px solid var(--fondo);
-  text-align: left;
+/* 13. GRÁFICA Y TABLAS */
+.grafica { position: relative; display: flex; align-items: flex-end; gap: 6px; height: 200px; padding-top: 40px; border-bottom: 1px solid var(--contorno); }
+.columna { flex: 1; max-width: 64px; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.columna span { width: 100%; max-width: 24px; height: calc(var(--alto) * 100%); border-radius: 4px 4px 0 0; background: var(--principal); }
+.columna:hover span, .columna:focus-visible span { filter: brightness(1.2); }
+.globo {
+  position: absolute;
+  z-index: 2;
+  top: 0; /* siempre arriba y al centro de la gráfica: nunca se sale */
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--texto);
+  color: var(--fondo);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.columna:hover .globo, .columna:focus .globo { opacity: 1; }
+.ejes { display: flex; gap: 6px; color: var(--texto-suave); font-size: 0.78rem; }
+.ejes span { flex: 1; max-width: 64px; text-align: center; }
+
+.tabla { overflow-x: auto; border: 1px solid var(--contorno); border-radius: var(--radio); background: var(--superficie); box-shadow: var(--sombra); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 11px 14px; border-bottom: 1px solid var(--contorno); text-align: left; }
+tr:last-child td { border-bottom: 0; }
+th { color: var(--texto-suave); font-size: 0.85rem; }
+
+.pie { padding: 20px; color: var(--texto-suave); font-size: 0.88rem; text-align: center; }
+
+/* 14. PANTALLAS ANCHAS */
+@media (min-width: 680px) {
+  body { padding-bottom: 0; }
+  .menu { position: sticky; inset: 12px auto auto; width: fit-content; margin: 12px auto 0; gap: 4px; }
+  .menu a { display: flex; align-items: center; gap: 8px; padding: 9px 16px; font-size: 0.95rem; }
+  .portada { grid-template-columns: 1.3fr 1fr; padding: 48px; }
+  .materias { grid-template-columns: repeat(6, 1fr); }
+  .materias .tarjeta { grid-column: span 2; }
+  .materias .tarjeta:nth-child(-n+2) { grid-column: span 3; } /* 2 arriba y 3 abajo */
 }

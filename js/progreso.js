@@ -33,10 +33,35 @@ function crearTabla(encabezados, filas) {
     for (const celda of fila) tr.append(crear("td", celda));
     tabla.append(tr);
   }
-  return tabla;
+  const marco = crear("div", "", "tabla"); // permite deslizar si no cabe
+  marco.append(tabla);
+  return marco;
 }
 
 const porcentaje = g => Math.round(100 * g.aciertos / g.total) + " %";
+
+// Gráfica de columnas: preguntas respondidas en las últimas 8 semanas con actividad.
+function crearGrafica(semanas) {
+  const claves = Object.keys(semanas).sort().slice(-8);
+  const mayor = Math.max(...claves.map(c => semanas[c].total));
+  const caja = crear("div", "", "tarjeta");
+  const grafica = crear("div", "", "grafica");
+  const ejes = crear("div", "", "ejes");
+  for (const c of claves) {
+    const [, mes, dia] = c.split("-");
+    const texto = semanas[c].total + " respondidas, " + porcentaje(semanas[c]) + " de aciertos";
+    const columna = crear("div", "", "columna");
+    columna.tabIndex = 0; // se puede tocar o llegar con el teclado
+    columna.setAttribute("role", "img");
+    columna.setAttribute("aria-label", "Semana del " + dia + "/" + mes + ": " + texto);
+    columna.style.setProperty("--alto", semanas[c].total / mayor);
+    columna.append(crear("span"), crear("div", texto, "globo"));
+    grafica.append(columna);
+    ejes.append(crear("span", dia + "/" + mes));
+  }
+  caja.append(crear("p", "Preguntas respondidas por semana. Toca una columna para ver el detalle.", "nota"), grafica, ejes);
+  return caja;
+}
 
 function mostrar() {
   const { respuestas, simulacros } = leerProgreso();
@@ -49,6 +74,8 @@ function mostrar() {
 
   zona.replaceChildren(
     crear("h2", "Por semana"),
+    crearGrafica(semanas),
+    crear("h3", "Detalle"),
     crearTabla(["Semana del", "Respondidas", "Aciertos"],
       Object.keys(semanas).sort().reverse().map(s => [s, semanas[s].total, porcentaje(semanas[s])])),
     crear("h2", "Por materia"),

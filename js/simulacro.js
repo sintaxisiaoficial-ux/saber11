@@ -52,6 +52,7 @@ function actualizarReloj() {
   const s = String(segundos % 60).padStart(2, "0");
   reloj.textContent = "Tiempo: " + Math.floor(segundos / 60) + ":" + s;
   reloj.hidden = false;
+  reloj.classList.toggle("poco", segundos <= 60); // rojo en el último minuto
   if (segundos === 0) terminar();
 }
 
@@ -66,7 +67,9 @@ function mostrarHoja() {
         b.setAttribute("aria-pressed", b === boton);
       }
     });
-    tarjeta.append(crear("h3", nombreMateria(p.materia) + ": pregunta " + p.numero), crearEnlacePDF(p), opciones);
+    tarjeta.append(crear("h3", nombreMateria(p.materia) + ": pregunta " + p.numero), crear("p", p.tema), crearEnlacePDF(p));
+    if (p.nota) tarjeta.append(crear("p", p.nota, "nota"));
+    tarjeta.append(opciones);
     zona.append(tarjeta);
   }
   const boton = crear("button", "Terminar y calificar", "boton");
@@ -99,11 +102,13 @@ function terminar() {
     const marcada = marcadas[p.id] || "en blanco";
     const bien = marcada === p.clave;
     lista.append(crear("li",
-      nombreMateria(p.materia) + " " + p.numero + ": " + (bien ? "correcta (" + p.clave + ")" : "marcaste " + marcada + ", era " + p.clave),
+      p.titulo + ", pregunta " + p.numero + ": " + (bien ? "correcta (" + p.clave + ")" : "marcaste " + marcada + ", era " + p.clave),
       bien ? "bien" : "mal"));
   }
   const otro = crear("a", "Hacer otro simulacro", "boton");
   otro.href = "simulacro.html";
-  zona.replaceChildren(crear("h2", "Resultado: " + aciertos + " de " + preguntas.length), lista, otro);
+  const tarjeta = crear("section", "", "tarjeta pregunta final");
+  tarjeta.append(crearAnillo(aciertos, preguntas.length), crear("h2", "Resultado: " + aciertos + " de " + preguntas.length), otro);
+  zona.replaceChildren(tarjeta, crear("h2", "Pregunta por pregunta"), lista);
   window.scrollTo(0, 0);
 }

@@ -24,7 +24,10 @@ async function empezar() {
       const pendientes = idsConError();
       preguntas = mezclar(todas.filter(p => pendientes.includes(p.id)));
     } else {
-      preguntas = await cargarMateria(materia.id);
+      const todas = await cargarMateria(materia.id);
+      // Primero las que nunca has respondido; después, las demás.
+      const vistas = new Set(leerProgreso().respuestas.map(r => r.id));
+      preguntas = [...todas.filter(p => !vistas.has(p.id)), ...todas.filter(p => vistas.has(p.id))];
     }
   } catch (error) {
     mostrarFallo(zona);
@@ -52,8 +55,10 @@ function mostrarPregunta() {
       if (b.textContent === pregunta.clave) b.classList.add("correcta");
     }
     const acerto = letra === pregunta.clave;
-    if (acerto) aciertos++;
-    else boton.classList.add("incorrecta");
+    if (acerto) {
+      aciertos++;
+      lanzarConfeti(boton);
+    } else boton.classList.add("incorrecta");
 
     resultado.textContent = acerto
       ? "¡Correcto!"
@@ -69,22 +74,26 @@ function mostrarPregunta() {
     else mostrarFinal();
   });
 
-  zona.replaceChildren(
-    crear("p", (posicion + 1) + " de " + preguntas.length, "estado"),
-    crear("h2", "Pregunta " + pregunta.numero),
-    crear("p", "Tema: " + pregunta.tema),
-    crearEnlacePDF(pregunta), opciones, resultado, siguiente
-  );
+  const guia = crear("div", "", "guia " + pregunta.materia);
+  const barra = crear("div", "", "barra");
+  barra.style.setProperty("--avance", (posicion + 1) / preguntas.length);
+  guia.append(crear("span", (posicion + 1) + " de " + preguntas.length, "estado"), barra);
+
+  const tarjeta = crear("section", "", "tarjeta pregunta " + pregunta.materia);
+  tarjeta.append(crear("h2", "Pregunta " + pregunta.numero), crear("p", nombreMateria(pregunta.materia) + ". " + pregunta.tema), crearEnlacePDF(pregunta));
+  if (pregunta.nota) tarjeta.append(crear("p", pregunta.nota, "nota"));
+  tarjeta.append(opciones, resultado, siguiente);
+
+  zona.replaceChildren(guia, tarjeta);
 }
 
 function mostrarFinal() {
   const volver = crear("a", "Volver al inicio", "boton");
   volver.href = "index.html";
-  zona.replaceChildren(
-    crear("h2", "Terminaste"),
-    crear("p", "Acertaste " + aciertos + " de " + preguntas.length + "."),
-    volver
-  );
+  const tarjeta = crear("section", "", "tarjeta pregunta final");
+  tarjeta.append(crearAnillo(aciertos, preguntas.length), crear("h2", "Terminaste"),
+    crear("p", "Acertaste " + aciertos + " de " + preguntas.length + "."), volver);
+  zona.replaceChildren(tarjeta);
 }
 
 empezar();
