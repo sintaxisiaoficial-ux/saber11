@@ -15,39 +15,47 @@
     <p>Mi examen es el <time datetime="2027-08-22">22 de agosto de 2027</time></p>
   </header>
 
+  <!-- Menú: igual en todas las páginas -->
+  <nav class="menu">
+    <a href="index.html">Inicio</a>
+    <a href="errores.html">Errores</a>
+    <a href="simulacro.html">Simulacro</a>
+    <a href="progreso.html">Progreso</a>
+  </nav>
+
   <!-- Contenido principal: una tarjeta por materia -->
   <main>
     <h2>Materias</h2>
 
     <ul class="materias">
       <li class="tarjeta lectura">
-        <h3>Lectura Crítica</h3>
+        <h3><a href="practica.html?materia=lectura">Lectura Crítica</a></h3>
         <p>Comprender y evaluar textos.</p>
-        <span class="estado">Sin preguntas todavía</span>
+        <span class="estado" id="estado-lectura">Cargando…</span>
       </li>
 
       <li class="tarjeta matematicas">
-        <h3>Matemáticas</h3>
+        <h3><a href="practica.html?materia=matematicas">Matemáticas</a></h3>
         <p>Interpretar datos, plantear y resolver problemas.</p>
-        <span class="estado">Sin preguntas todavía</span>
+        <span class="estado" id="estado-matematicas">Cargando…</span>
       </li>
 
       <li class="tarjeta sociales">
-        <h3>Sociales y Ciudadanas</h3>
+        <h3><a href="practica.html?materia=sociales">Sociales y Ciudadanas</a></h3>
         <p>Analizar hechos, fuentes y puntos de vista.</p>
-        <span class="estado">Sin preguntas todavía</span>
+        <span class="estado" id="estado-sociales">Cargando…</span>
       </li>
 
       <li class="tarjeta naturales">
-        <h3>Ciencias Naturales</h3>
+        <h3><a href="practica.html?materia=naturales">Ciencias Naturales</a></h3>
         <p>Biología, física y química.</p>
-        <span class="estado">Sin preguntas todavía</span>
+        <span class="estado" id="estado-naturales">Cargando…</span>
       </li>
 
       <li class="tarjeta ingles">
-        <h3>Inglés</h3>
+        <h3><a href="practica.html?materia=ingles">Inglés</a></h3>
         <p>Vocabulario, gramática y lectura.</p>
-        <span class="estado">Sin preguntas todavía</span>
+        <span class="estado" id="estado-ingles">Cargando…</span>
       </li>
     </ul>
   </main>
@@ -57,5 +65,7 @@
     <p>Las preguntas se leen en los cuadernillos oficiales del Icfes. Esta app no es oficial.</p>
   </footer>
 
+  <script src="js/comun.js"></script>
+  <script src="js/inicio.js"></script>
 </body>
 </html>

@@ -102,3 +102,118 @@ main {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* 8. MENÚ */
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  background: var(--superficie);
+}
+
+.menu a {
+  padding: 12px 10px;
+  color: var(--principal);
+}
+
+.tarjeta h3 a {
+  color: inherit;
+}
+
+/* 9. BOTONES Y OPCIONES */
+.boton {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--principal);
+  color: white;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.opcion {
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--principal);
+  border-radius: 50%;
+  background: var(--superficie);
+  color: var(--principal);
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.opcion.elegida    { background: var(--principal); color: white; }
+.opcion.correcta   { background: var(--naturales); border-color: var(--naturales); color: white; }
+.opcion.incorrecta { background: var(--lectura); border-color: var(--lectura); color: white; }
+
+/* "hidden" siempre oculta, aunque otra regla cambie display */
+[hidden] {
+  display: none !important;
+}
+
+/* 10. MENSAJES, LISTAS Y RELOJ */
+.aviso {
+  background: var(--superficie);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.resultado {
+  min-height: 1.5em;
+  font-weight: bold;
+}
+
+.lista li { margin-bottom: 10px; }
+.bien { color: var(--naturales); }
+.mal  { color: var(--lectura); }
+
+#zona .tarjeta { margin-bottom: 14px; }
+
+.reloj {
+  position: sticky; /* se queda arriba al bajar por la página */
+  top: 0;
+  margin: 0 0 14px;
+  padding: 10px;
+  background: var(--texto);
+  color: white;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* 11. FORMULARIO Y TABLAS */
+.formulario label {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.formulario select,
+.formulario input {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  padding: 10px;
+  font: inherit;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--superficie);
+}
+
+th, td {
+  padding: 8px;
+  border-bottom: 1px solid var(--fondo);
+  text-align: left;
+}
