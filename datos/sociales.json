@@ -1,6 +1,21 @@
 {
   "materia": "Sociales y Ciudadanas",
   "fuente": "Icfes",
-  "cuadernillos": [],
-  "preguntas": []
+  "cuadernillos": [
+    {"id": "soc-guia-2017", "titulo": "Guía de orientación Saber 11, 2017-2", "url": "https://www.icfes.gov.co/wp-content/uploads/2024/11/Guia-de-orientacion-saber-11-2017-2.pdf"}
+  ],
+  "preguntas": [
+    {"id": "soc-guia-2017-1", "cuadernillo": "soc-guia-2017", "numero": 1, "clave": "D", "tema": "Pensamiento social", "pagina": 59, "nota": "Es una guía: la respuesta está justo debajo de la pregunta. Responde antes de seguir bajando."},
+    {"id": "soc-guia-2017-2", "cuadernillo": "soc-guia-2017", "numero": 2, "clave": "C", "tema": "Interpretación y análisis de perspectivas", "pagina": 60, "nota": "Es una guía: la respuesta está justo debajo de la pregunta. Responde antes de seguir bajando."},
+    {"id": "soc-guia-2017-3", "cuadernillo": "soc-guia-2017", "numero": 3, "clave": "B", "tema": "Pensamiento reflexivo y sistémico", "pagina": 61, "nota": "Es una guía: la respuesta está justo debajo de la pregunta. Responde antes de seguir bajando."},
+    {"id": "soc-guia-2017-4", "cuadernillo": "soc-guia-2017", "numero": 4, "clave": "B", "tema": "Pensamiento social", "pagina": 61, "nota": "Es una guía: la respuesta está justo debajo de la pregunta. Responde antes de seguir bajando."},
+    {"id": "soc-guia-2017-5", "cuadernillo": "soc-guia-2017", "numero": 5, "clave": "D", "tema": "Pensamiento social", "pagina": 62, "nota": "Es una guía: la respuesta está justo debajo de la pregunta. Responde antes de seguir bajando."},
+    {"id": "soc-guia-2017-6", "cuadernillo": "soc-guia-2017", "numero": 6, "clave": "B", "tema": "Pensamiento social", "pagina": 63, "nota": "Es una guía: la respuesta está justo debajo de la pregunta. Responde antes de seguir bajando."},
+    {"id": "soc-guia-2017-7", "cuadernillo": "soc-guia-2017", "numero": 7, "clave": "B", "tema": "Interpretación y análisis de perspectivas", "pagina": 63, "nota": "Es una guía: la respuesta está justo debajo de la pregunta. Responde antes de seguir bajando."},
+    {"id": "soc-guia-2017-8", "cuadernillo": "soc-guia-2017", "numero": 8, "clave": "C", "tema": "Interpretación y análisis de perspectivas", "pagina": 64, "nota": "Es una guía: la respuesta está justo debajo de la pregunta. Responde antes de seguir bajando."},
+    {"id": "soc-guia-2017-9", "cuadernillo": "soc-guia-2017", "numero": 9, "clave": "C", "tema": "Interpretación y análisis de perspectivas", "pagina": 65, "nota": "Es una guía: la respuesta está justo debajo de la pregunta. Responde antes de seguir bajando."},
+    {"id": "soc-guia-2017-10", "cuadernillo": "soc-guia-2017", "numero": 10, "clave": "B", "tema": "Pensamiento reflexivo y sistémico", "pagina": 66, "nota": "Es una guía: la respuesta está justo debajo de la pregunta. Responde antes de seguir bajando."},
+    {"id": "soc-guia-2017-11", "cuadernillo": "soc-guia-2017", "numero": 11, "clave": "B", "tema": "Pensamiento reflexivo y sistémico", "pagina": 67, "nota": "Es una guía: la respuesta está justo debajo de la pregunta. Responde antes de seguir bajando."},
+    {"id": "soc-guia-2017-12", "cuadernillo": "soc-guia-2017", "numero": 12, "clave": "D", "tema": "Pensamiento reflexivo y sistémico", "pagina": 68, "nota": "Es una guía: la respuesta está justo debajo de la pregunta. Responde antes de seguir bajando."}
+  ]
 }

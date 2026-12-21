@@ -21,11 +21,11 @@ Cada materia tiene su archivo en `datos/`. Ejemplo de la forma (datos inventados
     { "id": "mat-ejemplo", "titulo": "Cuadernillo de ejemplo", "url": "https://..." }
   ],
   "preguntas": [
-    { "id": "mat-ejemplo-1", "cuadernillo": "mat-ejemplo", "numero": 1, "clave": "A", "tema": "Porcentajes" }
+    { "id": "mat-ejemplo-1", "cuadernillo": "mat-ejemplo", "numero": 1, "clave": "A", "tema": "Porcentajes", "pagina": 6 }
   ]
 }
 ```
 
 - El `id` de cada pregunta no se puede repetir ni cambiar: con él se guarda tu progreso.
 - Si una pregunta no tiene opciones A a D, añade por ejemplo `"opciones": ["A", "B", "C"]`.
-- Nunca copies el texto de las preguntas: solo número, clave, tema y enlace.
+- Nunca copies el texto de las preguntas: solo número, clave, tema, página y enlace.

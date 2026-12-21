@@ -27,7 +27,7 @@ async function mostrarErrores() {
     const lista = crear("ul", "", "lista");
     for (const p of deMateria) {
       const fila = crear("li");
-      fila.append(crear("p", "Pregunta " + p.numero + ": " + p.tema), crearEnlacePDF(p));
+      fila.append(crear("p", p.titulo + ", pregunta " + p.numero + ": " + p.tema), crearEnlacePDF(p));
       lista.append(fila);
     }
     zona.append(crear("h2", m.nombre), lista);
