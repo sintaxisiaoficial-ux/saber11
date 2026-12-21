@@ -41,7 +41,7 @@ Materias: Lectura Crítica, Matemáticas, Sociales y Ciudadanas, Ciencias Natura
 - [x] **Etapa 3. Responder:** marcar una opción y ver si acerté (JavaScript).
 - [x] **Etapa 4. Registro de errores:** guardar los fallos en `localStorage` y repasarlos.
 - [x] **Etapa 5. Simulacros:** varias preguntas con cronómetro y resultado final.
-- [ ] **Etapa 6. Progreso:** avance semana a semana, y exportar e importar los datos.
+- [x] **Etapa 6. Progreso:** avance semana a semana, y exportar e importar los datos.
 - [ ] **Etapa 7. Publicar:** GitHub Pages y versión lista para mi hermano.
 
 Al terminar una etapa, marcarla con `[x]` y hacer un commit.

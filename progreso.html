@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi progreso | Saber 11</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <h1 id="titulo">Mi progreso</h1>
+  </header>
+
+  <!-- Menú: igual en todas las páginas -->
+  <nav class="menu">
+    <a href="index.html">Inicio</a>
+    <a href="errores.html">Errores</a>
+    <a href="simulacro.html">Simulacro</a>
+    <a href="progreso.html">Progreso</a>
+  </nav>
+
+  <main>
+    <!-- JavaScript llena esta zona -->
+    <div id="zona"></div>
+
+    <h2>Copia de seguridad</h2>
+    <p>Tu progreso vive solo en este navegador. Expórtalo para guardarlo o pasarlo a otro dispositivo.</p>
+    <button id="exportar" class="boton">Exportar</button>
+    <p><label>Importar un archivo: <input id="importar" type="file" accept=".json,application/json"></label></p>
+    <p id="mensaje" role="status"></p>
+  </main>
+
+  <footer class="pie">
+    <p>Fuente de las preguntas: Icfes, cuadernillos oficiales. Esta app no es oficial.</p>
+  </footer>
+
+  <!-- Primero las herramientas comunes; después, el código de esta página -->
+  <script src="js/comun.js"></script>
+  <script src="js/progreso.js"></script>
+</body>
+</html>
